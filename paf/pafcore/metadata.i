@@ -159,7 +159,7 @@ inline string_t Metadata::_name_() const
 	class CompareMetaDataPtrByName
 	{
 	public:
-		bool operator()(const Metadata* m1, const Metadata* m2);
+		bool operator()(const Metadata* m1, const Metadata* m2) const;
 	};
 
 #}

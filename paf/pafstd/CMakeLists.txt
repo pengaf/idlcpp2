@@ -5,10 +5,12 @@ set(header_files
 )
 
 set(source_files
+    "file.cpp"
     "system.cpp"
 )
 
 set(interface_files
+    "file.i"
     "system.i"
 )
 

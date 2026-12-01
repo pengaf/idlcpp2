@@ -869,6 +869,12 @@ namespace pafcore
 
 		explicit SharedPtr(T* ptr) noexcept :
 			m_ptr(ptr)
+		{
+			incStrongRefCount();
+		}
+		
+		SharedPtr(T* ptr, std::in_place_t) noexcept :
+			m_ptr(ptr)
 		{}
 
 		SharedPtr(const SharedPtr& other) noexcept :
@@ -994,7 +1000,7 @@ namespace pafcore
 	template<typename T, typename... Args>
 	inline SharedPtr<T> MakeShared(Args&&... args)
 	{
-		return SharedPtr<T>(NewRefCounted<T>(std::forward<Args>(args)...));
+		return SharedPtr<T>(NewRefCounted<T>(std::forward<Args>(args)...), std::in_place);
 	}
 
 	template<typename T>

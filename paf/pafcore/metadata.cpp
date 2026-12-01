@@ -87,7 +87,7 @@ bool Metadata::operator < (const Metadata& arg) const
 	return strcmp(m_name, arg.m_name) < 0;
 }
 
-bool CompareMetaDataPtrByName::operator()(const Metadata* m1, const Metadata* m2)
+bool CompareMetaDataPtrByName::operator()(const Metadata* m1, const Metadata* m2) const
 {
 	return strcmp(m1->m_name, m2->m_name) < 0;
 }
